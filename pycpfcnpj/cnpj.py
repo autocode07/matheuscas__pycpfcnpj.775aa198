@@ -13,23 +13,14 @@ def validate(cnpj_number):
     :return: Bool -- True for a valid number, False otherwise.
 
     """
-
-    _cnpj = compat.clear_punctuation(cnpj_number)
-
-    if (len(_cnpj) != 14 or
-       len(set(_cnpj)) == 1):
+    # Check if the input is compatible (proper format, length, etc.)
+    if not compat.is_valid(cnpj_number, length=14):
         return False
-
-    first_cnpj_weighs = [5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2]
-    second_cnpj_weighs = [6, 5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2]
-    first_part = _cnpj[:12]
-    first_digit = _cnpj[12]
-    second_digit = _cnpj[13]
-
-    if (first_digit == calc.first_check_digit(first_part,
-                                              first_cnpj_weighs) and
-       second_digit == calc.second_check_digit(_cnpj[:13],
-                                               second_cnpj_weighs)):
-        return True
-
-    return False
+    
+    # Calculate the verification digits
+    first_digit = calc.calculate_first_digit(cnpj_number)
+    second_digit = calc.calculate_second_digit(cnpj_number)
+    
+    # Compare calculated digits with the provided digits
+    return (cnpj_number[12] == str(first_digit) and 
+            cnpj_number[13] == str(second_digit))
