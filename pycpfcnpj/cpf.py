@@ -21,9 +21,7 @@ def validate(cpf_number):
         return False
 
     first_cpf_weighs = [10, 9, 8, 7, 6, 5, 4, 3, 2]
-    second_cpf_weighs = [11, 10, 9, 8, 7, 6, 5, 4, 3, 2]
     first_part = _cpf[:9]
-    first_digit = _cpf[9]
     second_digit = _cpf[10]
 
     if (first_digit == calc.first_check_digit(first_part,
