@@ -13,23 +13,29 @@ def validate(cpf_number):
     :return: Bool -- True for a valid number, False otherwise.
 
     """
-
-    _cpf = compat.clear_punctuation(cpf_number)
-
-    if (len(_cpf) != 11 or
-       len(set(_cpf)) == 1):
+    # Check if the input has exactly 11 digits
+    if not cpf_number or len(cpf_number) != 11:
         return False
-
-    first_cpf_weighs = [10, 9, 8, 7, 6, 5, 4, 3, 2]
-    second_cpf_weighs = [11, 10, 9, 8, 7, 6, 5, 4, 3, 2]
-    first_part = _cpf[:9]
-    first_digit = _cpf[9]
-    second_digit = _cpf[10]
-
-    if (first_digit == calc.first_check_digit(first_part,
-                                              first_cpf_weighs) and
-       second_digit == calc.second_check_digit(_cpf[:10],
-                                               second_cpf_weighs)):
-        return True
-
-    return False
+    
+    # Check if all characters are digits
+    if not cpf_number.isdigit():
+        return False
+    
+    # Check for known invalid CPFs (all same digits)
+    if cpf_number == cpf_number[0] * 11:
+        return False
+    
+    # Extract the first 9 digits and the check digits
+    base_digits = cpf_number[:9]
+    provided_check_digits = cpf_number[9:]
+    
+    # Calculate the first check digit
+    first_digit = calc.calculate_first_digit(base_digits)
+    
+    # Calculate the second check digit
+    second_digit = calc.calculate_second_digit(base_digits + str(first_digit))
+    
+    # Compare calculated digits with provided ones
+    calculated_check_digits = str(first_digit) + str(second_digit)
+    
+    return calculated_check_digits == provided_check_digits
